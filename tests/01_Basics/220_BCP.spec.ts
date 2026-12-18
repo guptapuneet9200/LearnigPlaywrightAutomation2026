@@ -1,0 +1,25 @@
+import {chromium, Browser, BrowserContext, Page} from 'playwright';
+
+async function run(){
+
+    // Level 1: Launch browser- heaviest operation, do it once
+    let browser: Browser = await chromium.launch({headless: false});
+    console.log("Browser launched",browser);
+
+    // Level 2: Create context - fresh session, isolated cookies
+    let context1: BrowserContext = await browser.newContext();
+    console.log("Context created",context1);
+
+    // Level 3: Open page - a tab inside the context 
+    let page: Page = await context1.newPage();
+    console.log("Page opened"); 
+
+
+    //Cleanup - reverse order
+
+    await page.close();
+    await context1.close();
+    await browser.close();
+    
+
+}
